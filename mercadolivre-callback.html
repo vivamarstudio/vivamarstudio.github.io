@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Vivamar Studio IA - retorno do Mercado Livre</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #F4F8FC; color: #102347; }
+  .card { max-width: 640px; margin: 48px auto; background: #fff; border: 1px solid #DCE8F5; border-radius: 16px; padding: 28px 32px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { color: #64748B; line-height: 1.5; }
+  textarea { width: 100%; height: 110px; box-sizing: border-box; border: 1px solid #CFE3F8; border-radius: 8px; padding: 10px; font-family: Consolas, monospace; font-size: 13px; color: #102347; }
+  button { margin-top: 12px; background: #007BFF; color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ok { color: #16A34A; font-weight: 600; } .erro { color: #DC2626; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Vivamar Studio IA</h1>
+  <p id="status">Esta página só serve para receber a autorização do Mercado Livre.</p>
+  <div id="area" style="display:none">
+    <p>Copie o endereço abaixo e cole no programa, em <b>Studio IA &gt; Configurações de integrações &gt; Mercado Livre</b>, e clique em <b>Concluir autorização</b>.</p>
+    <textarea id="url" readonly></textarea>
+    <button id="copiar">Copiar endereço</button>
+    <span id="copiado" class="ok"></span>
+  </div>
+</div>
+<script>
+  // Nada é enviado para lugar nenhum: a página só mostra o endereço para você copiar.
+  var q = new URLSearchParams(location.search);
+  var st = document.getElementById("status");
+  if (q.get("error")) {
+    st.className = "erro";
+    st.textContent = "O Mercado Livre não autorizou: " + (q.get("error_description") || q.get("error"));
+  } else if (q.get("code")) {
+    st.className = "ok";
+    st.textContent = "Autorização recebida.";
+    document.getElementById("area").style.display = "block";
+    document.getElementById("url").value = location.href;
+    document.getElementById("copiar").onclick = function () {
+      var t = document.getElementById("url"); t.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.resolve(document.execCommand("copy")))
+        .then(function () { document.getElementById("copiado").textContent = "  Copiado. Agora cole no programa."; });
+    };
+  }
+</script>
+</body>
+</html>
