@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivamar Studio - ferramenta interna da Vivamar</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #F4F8FC; color: #102347; }
+  .card { max-width: 720px; margin: 48px auto; background: #fff; border: 1px solid #DCE8F5; border-radius: 16px; padding: 32px 36px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { color: #3B4A63; line-height: 1.6; }
+  .sub { color: #64748B; margin-top: 0; }
+  ul { padding-left: 20px; }
+  footer { color: #94A3B8; font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Vivamar Studio</h1>
+  <p class="sub">Ferramenta interna da Vivamar para criar e gerenciar os anúncios da própria loja no Mercado Livre.</p>
+
+  <h2>O que é</h2>
+  <p>Um programa de computador usado somente pela equipe da Vivamar, dentro da nossa central de expedição. Ele não é vendido nem oferecido a outros vendedores.</p>
+
+  <h2>O que ele faz</h2>
+  <ul>
+    <li>Lê os dados do produto a partir das fotos da embalagem (nome, marca, conteúdo, código de barras).</li>
+    <li>Monta título, descrição e ficha técnica do anúncio, que a equipe revisa antes de usar.</li>
+    <li>Confere os dados obrigatórios (título, categoria, preço, estoque, fotos, código de barras).</li>
+    <li>Publica e atualiza os anúncios da própria conta Vivamar no Mercado Livre, sempre com autorização do vendedor.</li>
+    <li>Guarda o histórico de rascunhos e publicações.</li>
+  </ul>
+
+  <h2>Acesso e dados</h2>
+  <ul>
+    <li>Usa apenas a conta Mercado Livre da própria Vivamar, autorizada pelo login oficial do Mercado Livre (OAuth 2.0 com PKCE).</li>
+    <li>As chaves de acesso ficam guardadas no cofre de credenciais do Windows do computador da loja.</li>
+    <li>Nenhum dado de compradores ou da conta é vendido ou compartilhado com terceiros.</li>
+  </ul>
+
+  <footer>Vivamar · uso interno</footer>
+</div>
+</body>
+</html>
